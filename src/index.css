@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080A12;
+  --color-obsidian-soft: #0D1020;
+  --color-navy: #101633;
+  --color-electric: #263DA8;
+  --color-cobalt: #3557E8;
+  --color-neon: #F4E342;
+  --color-warmwhite: #F1F0E9;
+  --color-muted: #A2A5B3;
+
+  --font-display: "Archivo Black", "Impact", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    background-color: #080A12;
+    color: #F1F0E9;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #080A12;
+    color: #F1F0E9;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  @media (pointer: fine) {
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button {
+      cursor: none;
+    }
+  }
+}
+
+/* Fine atmospheric film grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Subtle halftone dot matrix for selective editorial accents */
+.halftone-dots {
+  background-image: radial-gradient(rgba(241, 240, 233, 0.11) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Subtle paper cutout drop shadow without harsh neo-brutalist outlines */
+.sticker-depth {
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.72));
+}
+
+/* Minimal scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080A12;
+}
+::-webkit-scrollbar-thumb {
+  background: #1C2344;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #F4E342;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
